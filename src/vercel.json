@@ -1,0 +1,150 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!shop(?:/|$)|work/.|games/(?:cards|glowgrid|sliding-numbers)(?:/|$)).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-4H7bNL7wZyBR45Dj9wr05cQOmdNjpUSZUNtbiu5ncX4=' 'sha256-T0Nb2rWAIsiRTXZBM7B45n2Z2kZ5rMs8jg3QuOokF5E=' 'sha256-Y6x8eVszFiaLUwdvnqFLp2YJInsUn8G4uHA5F9Slt4M=' 'sha256-wuwFatLAp8gLExiePbwMcQrQTwYKq742YTBRK9CW+14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/work/(.+)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/games/(cards|glowgrid|sliding-numbers)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.stripe.com; media-src 'self' data: blob:; connect-src 'self' https://api.stripe.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://buttsstudios.com"
+        }
+      ]
+    },
+    {
+      "source": "/games/(cards|glowgrid|sliding-numbers)/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.stripe.com; media-src 'self' data: blob:; connect-src 'self' https://api.stripe.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api/)(?!games/[^/]+/api/).*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://buttsstudios.com"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://buttsstudios.com"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|shop|games/|work/)[^.]+)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://buttsstudios.com"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/labs/(preserve-one|electronics)(/.*)?",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/shop",
+      "destination": "https://shop-buttsstudios.vercel.app/shop/"
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "https://shop-buttsstudios.vercel.app/shop/:path*"
+    },
+    {
+      "source": "/games/glowgrid",
+      "destination": "https://glb-game.vercel.app/"
+    },
+    {
+      "source": "/games/glowgrid/:path*",
+      "destination": "https://glb-game.vercel.app/:path*"
+    },
+    {
+      "source": "/games/cards",
+      "destination": "https://butts-cards.vercel.app/games/cards"
+    },
+    {
+      "source": "/games/cards/:path*",
+      "destination": "https://butts-cards.vercel.app/games/cards/:path*"
+    },
+    {
+      "source": "/games/sliding-numbers",
+      "destination": "https://butts-puzzle.vercel.app/games/sliding-numbers"
+    },
+    {
+      "source": "/games/sliding-numbers/:path*",
+      "destination": "https://butts-puzzle.vercel.app/games/sliding-numbers/:path*"
+    }
+  ]
+}
