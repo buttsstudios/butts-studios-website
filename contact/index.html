@@ -61,6 +61,7 @@
           <option value="press">Press</option>
           <option value="shop">Shop orders</option>
           <option value="updates">Title updates</option>
+          <option value="waitlist">Product waitlist</option>
           </select>
         </label>
         <label>Message<textarea name="message" rows="7" required></textarea></label>
@@ -85,12 +86,13 @@
 <script>
 (function () {
   var f = document.getElementById('contact-form'); if (!f) return;
-  try { var t = new URLSearchParams(location.search).get('topic'); if (t && f.topic.querySelector('option[value="' + t + '"]')) f.topic.value = t; } catch (e) {}
+  var product = '';
+  try { var q = new URLSearchParams(location.search); var t = q.get('topic'); if (t && f.topic.querySelector('option[value="' + t + '"]')) f.topic.value = t; product = (q.get('product') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40); if (product && !f.message.value) f.message.value = 'Please add me to the waitlist for: ' + product.replace(/-/g, ' ') + '.'; } catch (e) {}
   f.addEventListener('submit', function (ev) {
     if (!f.reportValidity()) return;
     ev.preventDefault();
     var topic = f.topic.value ? f.topic.options[f.topic.selectedIndex].text : 'Message';
-    var subject = topic + ' from ' + f.name.value.trim();
+    var subject = (product ? 'Waitlist: ' + product + ' - ' : '') + topic + ' from ' + f.name.value.trim();
     var body = f.message.value.trim() + '\n\n' + f.name.value.trim() + '\n' + f.email.value.trim();
     location.href = 'mailto:hello@buttsstudios.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
