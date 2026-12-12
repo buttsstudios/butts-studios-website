@@ -17,7 +17,7 @@ for r, ds, fs in os.walk('.'):
 # 1 no "channels" anywhere served (case-insensitive); the one allowed exception is a third-party headline cited on /portfolio/kitch
 for p in served:
     for m in re.finditer(r'channels?', rd(p), re.I):
-        if p in ('./portfolio/kitch/index.html', './vercel.json'): continue  # kitch = cited third-party headline; vercel.json = the /channels 301 rule
+        if p in ('./portfolio/kitch/index.html', './vercel.json', './work/5am/5am.js'): continue  # 5am.js = the Web Audio API call getChannelData (not copy); kitch = cited third-party headline; vercel.json = the /channels 301 rule
         fails.append('channel word in ' + p)
         break
 # 2 releases: Games only
