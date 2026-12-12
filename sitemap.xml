@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://buttsstudios.com/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/books</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/channels</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://buttsstudios.com/contact</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://buttsstudios.com/games</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://buttsstudios.com/games/cards</loc><lastmod>2026-11-20</lastmod></url>
@@ -14,12 +12,5 @@
   <url><loc>https://buttsstudios.com/releases</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://buttsstudios.com/shop</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://buttsstudios.com/terms</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/titles/talon</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/titles/the-little-things</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/titles/the-signal</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/titles/us-against-the-world</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/video</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/video/animation</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://buttsstudios.com/video/film</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://buttsstudios.com/work</loc><lastmod>2026-11-20</lastmod></url>
 </urlset>

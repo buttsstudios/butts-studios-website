@@ -1,0 +1,14 @@
+{
+  "_note": "releases.sections visibility list. Add a name to visible to bring a section back; hidden section markup stays in this folder. Run python3 scripts/build_releases.py after editing.",
+  "visible": [
+    "games"
+  ],
+  "labels": {
+    "books": "Books",
+    "video": "Video",
+    "games": "Games"
+  },
+  "hero_lede": {
+    "games": "Browser games built here."
+  }
+}

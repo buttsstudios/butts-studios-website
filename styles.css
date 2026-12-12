@@ -228,7 +228,7 @@ a.title-row:hover { background: var(--surface); }
   .theme-toggle::after, .menu-toggle::after { inset: -7px; }
 }
 
-/* ---------- the channels mark (2x2 blocks; inverts with the theme) ---------- */
+/* ---------- the 2x2 block mark (inverts with the theme) ---------- */
 .ch-title { display: flex; align-items: center; gap: .32em; }
 .ch-mark { width: .72em; height: .72em; flex: none; fill: currentColor; }
 

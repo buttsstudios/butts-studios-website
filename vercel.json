@@ -157,6 +157,41 @@
       "source": "/shop/products/knit-beanie",
       "destination": "https://buttsstudios.com/shop",
       "statusCode": 301
+    },
+    {
+      "source": "/books",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
+    },
+    {
+      "source": "/video",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
+    },
+    {
+      "source": "/video/:path*",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
+    },
+    {
+      "source": "/channels",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
+    },
+    {
+      "source": "/titles",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
+    },
+    {
+      "source": "/titles/:path*",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
+    },
+    {
+      "source": "/_hidden/:path*",
+      "destination": "https://buttsstudios.com/releases",
+      "statusCode": 301
     }
   ]
 }
