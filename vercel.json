@@ -146,5 +146,17 @@
       "source": "/games/sliding-numbers/:path*",
       "destination": "https://butts-puzzle.vercel.app/games/sliding-numbers/:path*"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/shop/products/knit-beanie.html",
+      "destination": "https://buttsstudios.com/shop",
+      "statusCode": 301
+    },
+    {
+      "source": "/shop/products/knit-beanie",
+      "destination": "https://buttsstudios.com/shop",
+      "statusCode": 301
+    }
   ]
 }

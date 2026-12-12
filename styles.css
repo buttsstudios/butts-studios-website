@@ -153,6 +153,16 @@ a.title-row:hover { background: var(--surface); }
 .btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .ink .btn:hover { background: var(--gold); color: #050707; border-color: var(--gold); }
 
+/* hero CTA row (studios-hero-cta-1212): new classes only, no effect on other pages */
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+.hero-cta .btn { margin-top: 0; min-height: 48px; display: inline-flex; align-items: center; }
+.btn.btn-primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn.btn-primary:hover { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn-text { display: inline-flex; align-items: center; min-height: 48px; color: var(--fg); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.btn-text:hover { text-decoration-color: transparent; border-bottom-color: transparent; opacity: .7; }
+.btn.btn-primary:focus-visible, .btn-text:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 520px) { .hero-cta { flex-direction: column; align-items: stretch; gap: 8px; } .hero-cta .btn { justify-content: center; } .btn-text { justify-content: center; } }
+
 .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px) clamp(20px, 3vw, 40px); }
 .work figure { margin: 0; }
 .work .frame { background: var(--surface); border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 10; display: grid; place-items: center; }
