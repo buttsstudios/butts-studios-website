@@ -3,25 +3,85 @@
 <head>
 <link rel="icon" type="image/png" href="../../favicon.png">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>5AM | archived landing page | Butts Studios</title>
-<style>
-  html, body { margin: 0; background: #669307; color: #EDE7DB; }
-  main { min-height: 100vh; display: grid; place-items: center; }
-  .cap { display: block; width: 100%; height: auto; max-height: 100vh; object-fit: contain; }
-  .cap-m { display: none; }
-  @media (max-width: 600px) {
-    main { padding: 24px 16px 96px; }
-    video.cap { display: none; } .cap-m { display: block; max-width: 340px; margin: 0 auto; max-height: none; }
-  }
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../archive-bar.css">
+<meta name="theme-color" content="#669307">
+<title>5AM | Butts Studios</title>
+<link rel="stylesheet" href="5am.css">
+<link rel="stylesheet" href="../archive-bar.css">
 </head>
 <body>
-<main><video class="cap" autoplay muted loop playsinline poster="5amdesktopfinal-poster-00001.jpg" aria-label="5AM landing page: the 5AM badge over a piano keyboard on green"><source src="5amdesktopfinal-transcode.webm" type="video/webm"><source src="5amdesktopfinal-transcode.mp4" type="video/mp4"></video><img class="cap cap-m" src="5am-phone.webp" alt="5AM landing page: the 5AM badge over a piano keyboard on green (phone)"></main>
+<main class="stage" id="stage">
+
+  <div class="corner tl"><button type="button" class="corner-btn" data-act="dates">Dates</button></div>
+  <div class="corner tr"><button type="button" class="corner-btn" data-act="shop">Shop</button></div>
+
+  <div class="ticker" aria-live="off">
+    <span class="tk tk-prev" id="tkPrev" aria-hidden="true">D</span>
+    <span class="tk tk-cur" id="tkCur" aria-hidden="true">E</span>
+    <span class="tk tk-brand" aria-hidden="true">5AM</span>
+    <span class="sr-only" id="tkSr" role="status"></span>
+  </div>
+
+  <button type="button" class="badge" id="badge" aria-label="5AM badge. Press to change the time of day and play a chord">
+    <svg viewBox="0 0 200 200" width="240" height="240" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop id="skyTop" offset="0" stop-color="#b4563f"/>
+          <stop id="skyBot" offset="1" stop-color="#c4694f"/>
+        </linearGradient>
+        <clipPath id="disc"><circle cx="100" cy="100" r="88"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="99" fill="#fff"/>
+      <g clip-path="url(#disc)">
+        <rect x="0" y="0" width="200" height="200" fill="url(#sky)"/>
+        <circle id="sun" cx="140" cy="-30" r="25" fill="#dfae52"/>
+        <path d="M0 118 L38 92 L62 108 L96 78 L128 104 L160 82 L200 112 L200 200 L0 200Z" fill="#a770d6" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M0 140 L40 118 L70 134 L110 112 L150 134 L200 118 L200 200 L0 200Z" fill="#6f5192"/>
+        <g fill="#10230f">
+          <path d="M18 200 L34 140 L50 200Z"/><path d="M42 200 L60 128 L78 200Z"/>
+          <path d="M60 200 L74 150 L88 200Z"/><path d="M118 200 L134 140 L150 200Z"/>
+          <path d="M142 200 L160 128 L180 200Z"/><path d="M168 200 L184 150 L200 200Z"/>
+          <path d="M0 200 L0 160 L16 200Z"/>
+        </g>
+        <path d="M0 176 Q100 150 200 176 L200 200 L0 200Z" fill="#10230f"/>
+      </g>
+      <path d="M118 10 C60 4 16 52 20 112 C22 130 30 146 42 158 C26 138 24 104 40 76 C58 44 88 26 118 10Z" fill="#fff"/>
+      <path d="M72 58 H122 M72 58 L68 100 C96 84 132 96 130 128 C128 154 92 162 70 142" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 0)"/>
+      <text x="83" y="136" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="25" fill="#fff" letter-spacing="-1">AM</text>
+    </svg>
+  </button>
+
+  <div class="streams" role="group" aria-label="Streaming icons: each plays a note">
+    <button type="button" class="stream" data-note="E5" aria-label="Apple Music icon, plays a note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.15-2.9.9-3.7.9-.8 0-1.9-.9-3.200-.8-1.600 0-3.200 1-4 2.400-1.700 3-.4 7.300 1.200 9.700.8 1.200 1.800 2.500 3 2.400 1.200 0 1.700-.8 3.100-.8s1.800.8 3.100.8c1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.300-.9-2.300-3.500zM14 5.500c.7-.8 1.100-1.900 1-3-.9 0-2.100.6-2.800 1.400-.6.700-1.100 1.800-1 2.900 1.100.1 2.100-.5 2.800-1.300z"/></svg>
+    </button>
+    <button type="button" class="stream" data-note="G5" aria-label="Spotify icon, plays a note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><g fill="none" stroke="#669307" stroke-width="2" stroke-linecap="round"><path d="M5.500 9.200c4.200-1.200 9.300-.9 13 1.300"/><path d="M6.200 12.800c3.600-1 7.600-.7 10.800 1.100"/><path d="M7 16.200c3-.8 6-.5 8.600.9"/></g></svg>
+    </button>
+    <button type="button" class="stream" data-note="C6" aria-label="Amazon Music icon, plays a note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="15" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="currentColor">a</text><path d="M4 18.500c5 3 11 3 16.500-.5" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M17.500 17.500l3.200.3-1 3" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="stream" data-note="E6" aria-label="Play Music icon, plays a note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.500v19l17-9.500z" opacity=".85"/><path d="M4 2.500l10.500 9.500L4 21.500" fill="none" stroke="#669307" stroke-width="1"/></svg>
+    </button>
+    <button type="button" class="stream" data-note="A5" aria-label="Tidal icon, plays a note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><path d="M2 7l3.500 3.500L9 7 5.500 3.500z"/><path d="M9 7l3.500 3.500L16 7l-3.500-3.500z"/><path d="M16 7l3.500 3.500L23 7l-3.500-3.500z"/><path d="M9 14l3.500 3.500L16 14l-3.500-3.500z"/></g></svg>
+    </button>
+  </div>
+
+  <p class="hint" id="hint">Tap the keys, or play with A S D F G H J K L ; and W E T Y U O P</p>
+
+  <div class="piano-wrap">
+    <div class="piano" id="piano" role="group" aria-label="Piano keyboard" aria-describedby="hint"></div>
+  </div>
+
+  <div class="corner bl"><button type="button" class="corner-btn" id="beatsBtn" data-act="beats" aria-pressed="false">Beats</button></div>
+  <div class="corner br"><button type="button" class="corner-btn" data-act="music">Music</button></div>
+</main>
 
 <!-- Butts Studios archive bar -->
-<div class="bs-ab" role="note" aria-label="Archive notice"><span class="bs-ab-txt"><i class="bs-ab-dot" aria-hidden="true"></i>Archived landing page · designed by Butts Studios <span>· recorded from the live site in 2021</span></span><a class="bs-ab-back" href="/work">← Back to Butts Studios</a></div>
+<div class="bs-ab" role="note" aria-label="Page credit"><span class="bs-ab-txt"><i class="bs-ab-dot" aria-hidden="true"></i>5AM landing page <span>· Originally designed by Butts Studios, 2021</span></span><a class="bs-ab-back" href="/work">← Back to Butts Studios</a></div>
+<script src="5am.js"></script>
 </body>
 </html>
